@@ -1,0 +1,29 @@
+services:
+  mongo-rest:
+    image: mongo:6
+    container_name: mongo-rest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - rest-network
+
+  app-rest:
+    build: .
+    container_name: app-rest
+    env_file:
+      - .env
+    ports:
+      - "3009:${PORT}"
+    networks:
+      - rest-network
+    depends_on:
+      - mongo-rest
+
+volumes:
+  mongo-data:
+
+networks:
+  rest-network:
+    driver: bridge
